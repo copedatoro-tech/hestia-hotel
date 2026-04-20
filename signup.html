@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hestia HMS — Creare Cont</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hestia-green:       #008080;
+            --hestia-green-light: #00a3a3;
+            --hestia-gold:         #c9a84c;
+            --hestia-cream:       #fdf8f3;
+            --hestia-dark:        #004d4d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #008080 0%, #004d4d 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Selector Limbă */
+        .lang-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .lang-selected {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .lang-selected:hover { background: white; color: var(--hestia-green); }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            display: none;
+            min-width: 160px;
+            max-height: 350px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 101;
+        }
+        .lang-dropdown.show { display: block; }
+        .lang-option {
+            padding: 10px 16px;
+            color: #444;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        .lang-option:hover { background: #f0f7f7; color: var(--hestia-green); }
+
+        /* Card Creare Cont */
+        .login-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header { text-align: center; margin-bottom: 25px; }
+        .logo-wrap { width: 80px; height: 80px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+        .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+        .login-header h1 { font-family: 'Cinzel', serif; font-size: 24px; color: var(--hestia-green); letter-spacing: 1px; }
+        .login-header h1 span { color: var(--hestia-gold); }
+        .login-header p { font-size: 12px; color: #666; text-transform: uppercase; margin-top: 5px; font-weight: 600; }
+
+        .form-group { margin-bottom: 15px; position: relative; text-align: left; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; color: #444; text-transform: uppercase; }
+        
+        .hestia-input {
+            width: 100%; padding: 12px 16px 12px 40px; background: #f9f9f9;
+            border: 2px solid #eee; border-radius: 12px; font-size: 14px;
+            color: #333; outline: none; transition: 0.3s;
+        }
+        .hestia-input:focus { border-color: var(--hestia-green); background: white; }
+        .input-wrap i { position: absolute; left: 15px; top: 35px; color: var(--hestia-green); font-size: 14px; }
+
+        .btn-login {
+            width: 100%; padding: 14px; background: var(--hestia-green);
+            color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 10px;
+            transition: all 0.3s; font-size: 15px;
+        }
+        .btn-login:hover { background: #006666; transform: translateY(-2px); }
+
+        /* Google Button Style */
+        .divider {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #aaa;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #eee;
+        }
+        .divider:not(:empty)::before { margin-right: 10px; }
+        .divider:not(:empty)::after { margin-left: 10px; }
+
+        .btn-google {
+            width: 100%; padding: 12px; background: white;
+            color: #444; border: 2px solid #eee; border-radius: 12px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: 0.3s; font-size: 14px;
+        }
+        .btn-google:hover { background: #f9f9f9; border-color: #ddd; transform: translateY(-2px); }
+        .btn-google img { width: 18px; height: 18px; }
+
+        .login-prompt { text-align: center; margin-top: 20px; font-size: 13px; color: #666; }
+        .login-prompt a { color: var(--hestia-green); text-decoration: none; font-weight: 700; }
+
+        .error-msg { 
+            background: #fee; border: 1px solid #fcc; color: #c00; 
+            padding: 10px; border-radius: 8px; font-size: 12px; margin-top: 12px; display: none; text-align: center; 
+        }
+
+        .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 8px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .login-footer { text-align: center; margin-top: 25px; font-size: 11px; color: #aaa; border-top: 1px solid #eee; padding-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="lang-container">
+        <div class="lang-selected" id="activeLangTrigger">
+            <span id="activeLangFlag">🇷🇴</span> <span id="activeLangCode">RO</span> <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="lang-dropdown" id="langDropdown"></div>
+    </div>
+
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo-wrap"><img src="hestia-logo.png" alt="Hestia HMS Logo" onerror="this.src='https://via.placeholder.com/80?text=H';"></div>
+            <h1>HESTIA <span>HMS</span></h1>
+            <p id="signupSubtitle">Înregistrare Cont Nou</p>
+        </div>
+
+        <div class="form-group">
+            <label id="labelName">Nume Complet</label>
+            <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="name" class="hestia-input" placeholder="Ex: Dan Ionescu">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label id="labelEmail">Email</label>
+            <div class="input-wrap">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" class="hestia-input" placeholder="nume@hotel.ro">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label id="labelPass">Parolă</label>
+            <div class="input-wrap">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" class="hestia-input" placeholder="••••••••">
+            </div>
+        </div>
+
+        <button id="btnSignup" class="btn-login">CREEAZĂ CONT</button>
+
+        <div class="divider" id="txtOr">Sau</div>
+
+        <button id="btnGoogle" class="btn-google">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            <span id="txtGoogle">Continuă cu Google</span>
+        </button>
+
+        <div class="login-prompt">
+            <span id="hasAccountText">Ai deja cont?</span> <a href="login.html" id="linkLogin">Autentifică-te</a>
+        </div>
+
+        <p id="errorMessage" class="error-msg"></p>
+
+        <div class="login-footer">
+            &copy; 2026 <strong>Hestia HMS</strong>. Toate drepturile rezervate.
+        </div>
+    </div>
+
+    <script type="module">
+        import i18n from './i18n.js';
+        import { hestiaSignup, hestiaLoginWithGoogle, database } from './firebase.js';
+        import { ref, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const UI_STRINGS = {
+            ro: { subtitle: 'Înregistrare Cont Nou', labelName: 'Nume Complet', labelEmail: 'Email', labelPass: 'Parolă', btnSignup: 'CREEAZĂ CONT', hasAccount: 'Ai deja cont?', linkLogin: 'Autentifică-te', or: 'Sau', google: 'Continuă cu Google', loading: 'Se procesează...', errEmpty: 'Toate câmpurile sunt obligatorii.', errAuth: 'Eroare la crearea contului.', errExists: 'Acest email este deja înregistrat.' },
+            en: { subtitle: 'New Account Registration', labelName: 'Full Name', labelEmail: 'Email', labelPass: 'Password', btnSignup: 'SIGN UP', hasAccount: 'Already have an account?', linkLogin: 'Sign in', or: 'Or', google: 'Continue with Google', loading: 'Processing...', errEmpty: 'All fields are required.', errAuth: 'Error creating account.', errExists: 'This email is already registered.' },
+            hu: { subtitle: 'Új fiók regisztráció', labelName: 'Teljes név', labelEmail: 'Email', labelPass: 'Jelszó', btnSignup: 'REGISZTRÁCIÓ', hasAccount: 'Van már fiókja?', linkLogin: 'Bejelentkezés', or: 'Vagy', google: 'Folytatás Google-lal' },
+            it: { subtitle: 'Registrazione Account', labelName: 'Nome Completo', labelEmail: 'Email', labelPass: 'Password', btnSignup: 'REGISTRATI', hasAccount: 'Hai già un account?', linkLogin: 'Accedi', or: 'O', google: 'Continua con Google' },
+            fr: { subtitle: 'Création de compte', labelName: 'Nom complet', labelEmail: 'Email', labelPass: 'Mot de passe', btnSignup: 'S\'INSCRIRE', hasAccount: 'Déjà un compte ?', linkLogin: 'Connexion', or: 'Ou', google: 'Continuer avec Google' },
+            es: { subtitle: 'Registro de cuenta', labelName: 'Nombre completo', labelEmail: 'Email', labelPass: 'Contraseña', btnSignup: 'REGISTRARSE', hasAccount: '¿Ya tienes cuenta?', linkLogin: 'Iniciar sesión', or: 'O', google: 'Continuar con Google' },
+            de: { subtitle: 'Konto erstellen', labelName: 'Name', labelEmail: 'Email', labelPass: 'Passwort', btnSignup: 'REGISTRIEREN', hasAccount: 'Konto existiert?', linkLogin: 'Anmelden', or: 'Oder', google: 'Mit Google fortfahren' },
+            pt: { subtitle: 'Criar Conta', labelName: 'Nome Complet', labelEmail: 'Email', labelPass: 'Senha', btnSignup: 'REGISTAR', hasAccount: 'Já tem conta?', linkLogin: 'Entrar', or: 'Ou', google: 'Continuar cu Google' },
+            zh: { subtitle: '注册新账号', labelName: '全名', labelEmail: '邮箱', labelPass: '密码', btnSignup: '注册', hasAccount: '已有账号？', linkLogin: '登录', or: '或', google: '使用 Google 继续' }
+        };
+
+        const activeLangTrigger = document.getElementById('activeLangTrigger');
+        const langDropdown = document.getElementById('langDropdown');
+        const btnSignupEl = document.getElementById('btnSignup');
+        const btnGoogleEl = document.getElementById('btnGoogle');
+        const errorDisplay = document.getElementById('errorMessage');
+
+        function applyLang(code) {
+            i18n.lang = code;
+            const langData = i18n.languages.find(l => l.code === code) || i18n.languages[0];
+            const L = UI_STRINGS[code] || UI_STRINGS.ro;
+
+            document.getElementById('activeLangFlag').textContent = langData.flag;
+            document.getElementById('activeLangCode').textContent = code.toUpperCase();
+            
+            document.getElementById('signupSubtitle').textContent = L.subtitle;
+            document.getElementById('labelName').textContent = L.labelName;
+            document.getElementById('labelEmail').textContent = L.labelEmail;
+            document.getElementById('labelPass').textContent = L.labelPass;
+            document.getElementById('btnSignup').textContent = L.btnSignup;
+            document.getElementById('txtOr').textContent = L.or;
+            document.getElementById('txtGoogle').textContent = L.google;
+            document.getElementById('hasAccountText').textContent = L.hasAccount;
+            document.getElementById('linkLogin').textContent = L.linkLogin;
+            
+            renderDropdown();
+        }
+
+        function renderDropdown() {
+            langDropdown.innerHTML = '';
+            i18n.languages.forEach(item => {
+                const opt = document.createElement('div');
+                opt.className = 'lang-option';
+                opt.innerHTML = `<span>${item.flag}</span> ${item.label}`;
+                opt.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    applyLang(item.code);
+                    langDropdown.classList.remove('show');
+                });
+                langDropdown.appendChild(opt);
+            });
+        }
+
+        activeLangTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langDropdown.classList.toggle('show');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (!activeLangTrigger.contains(e.target)) {
+                langDropdown.classList.remove('show');
+            }
+        });
+
+        // Helper funcție pentru sincronizare bază de date cu rol implicit
+        async function syncUserProfile(user, name) {
+            const defaultDept = "unassigned"; // Rol implicit la creare cont
+            await set(ref(database, 'staff_members/' + user.uid), {
+                name: name,
+                email: user.email,
+                department: defaultDept,
+                lastUpdate: new Date().toISOString()
+            });
+            localStorage.setItem('userRole', defaultDept);
+            localStorage.setItem('userName', name);
+        }
+
+        // Email Signup
+        btnSignupEl.addEventListener('click', async () => {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const L = UI_STRINGS[i18n.lang] || UI_STRINGS.ro;
+
+            if (!name || !email || !pass) { 
+                errorDisplay.textContent = L.errEmpty;
+                errorDisplay.style.display = 'block';
+                return; 
+            }
+
+            btnSignupEl.disabled = true;
+            btnSignupEl.innerHTML = `<span class="spinner"></span> ${L.loading}`;
+            errorDisplay.style.display = 'none';
+
+            try {
+                const user = await hestiaSignup(name, email, pass, "unassigned");
+                await syncUserProfile(user, name);
+                window.location.href = 'index.html';
+            } catch (err) {
+                console.error("Signup Error:", err.code);
+                if (err.code === 'auth/email-already-in-use') {
+                    errorDisplay.textContent = L.errExists;
+                } else {
+                    errorDisplay.textContent = L.errAuth + " (" + err.message + ")";
+                }
+                errorDisplay.style.display = 'block';
+                btnSignupEl.disabled = false;
+                btnSignupEl.textContent = L.btnSignup;
+            }
+        });
+
+        // Google Signup
+        btnGoogleEl.addEventListener('click', async () => {
+            const name = document.getElementById('name').value.trim();
+
+            if (!name) {
+                errorDisplay.textContent = "Te rugăm să introduci numele tău înainte de Google Sign-In.";
+                errorDisplay.style.display = 'block';
+                return;
+            }
+
+            try {
+                const user = await hestiaLoginWithGoogle();
+                await syncUserProfile(user, name);
+                window.location.href = 'index.html';
+            } catch (err) {
+                if (err.code !== 'auth/popup-closed-by-user') {
+                    console.error("Google Error:", err);
+                    errorDisplay.textContent = "Eroare Google: " + err.message;
+                    errorDisplay.style.display = 'block';
+                }
+            }
+        });
+
+        applyLang(i18n.lang);
+    </script>
+</body>
+</html>

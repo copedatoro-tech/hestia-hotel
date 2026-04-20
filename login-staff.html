@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HESTIA Hotel - Staff Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.0/crypto-js.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #008080 0%, #004d4d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 100%;
+            max-width: 120px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #008080;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #008080;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #008080;
+            box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #008080 0%, #005f5f 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 128, 128, 0.3);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            background: #fadbd8;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #c0392b;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            background: #d5f4e6;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #ddd;
+            border-top: 3px solid #008080;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .guest-login {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .guest-login a {
+            color: #008080;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .guest-login a:hover {
+            text-decoration: underline;
+        }
+
+        .info-box {
+            background: #f0f8f8;
+            border-left: 4px solid #008080;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #333;
+            text-align: left;
+        }
+
+        /* ── FIRST LOGIN MODAL ── */
+        .first-login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .first-login-modal.show {
+            display: flex;
+        }
+
+        .first-login-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .first-login-content h2 {
+            color: #008080;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .first-login-content p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .password-strength {
+            margin: 15px 0;
+            font-size: 12px;
+        }
+
+        .password-strength-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .password-strength-fill {
+            height: 100%;
+            background: #c0392b;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .password-strength-fill.medium {
+            background: #f39c12;
+            width: 50%;
+        }
+
+        .password-strength-fill.strong {
+            background: #27ae60;
+            width: 100%;
+        }
+
+        .password-strength-text {
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        .password-requirements {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            color: #888;
+        }
+
+        .requirement.met {
+            color: #27ae60;
+        }
+
+        .requirement i {
+            width: 16px;
+            text-align: center;
+        }
+
+        .btn-change-password {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-change-password:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-change-password:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .first-login-error {
+            color: #c0392b;
+            font-size: 13px;
+            background: #fadbd8;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #c0392b;
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container,
+            .first-login-content {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN FORM -->
+    <div class="login-container" id="loginContainer">
+        <img src="path/to/logo.png" alt="HESTIA Hotel" class="logo" id="mainLogo">
+        <h1>HESTIA Hotel</h1>
+        <p class="subtitle">Staff Access Portal</p>
+
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i> Selectați departamentul, introduceți datele și conectați-vă.
+        </div>
+
+        <form id="staffLoginForm">
+            <!-- Department Selection -->
+            <div class="form-group">
+                <label for="department"><i class="fas fa-building"></i> Departament *</label>
+                <select id="department" required>
+                    <option value="">-- Selectați departamentul --</option>
+                </select>
+            </div>
+
+            <!-- User Selection -->
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Utilizator *</label>
+                <select id="username" required>
+                    <option value="">-- Selectați utilizator --</option>
+                </select>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Parolă *</label>
+                <input type="password" id="password" placeholder="Introduceți parola" required>
+            </div>
+
+            <!-- Messages -->
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="login-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Conectare
+            </button>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px; color: #888;">Se conectează...</p>
+            </div>
+        </form>
+
+        <!-- Guest Access -->
+        <div class="guest-login">
+            <p style="color: #888; font-size: 13px; margin-bottom: 10px;">Sau</p>
+            <a href="index.html"><i class="fas fa-eye"></i> Acces Oaspete</a>
+        </div>
+    </div>
+
+    <!-- FIRST LOGIN MODAL (Change Password) -->
+    <div class="first-login-modal" id="firstLoginModal">
+        <div class="first-login-content">
+            <h2><i class="fas fa-lock" style="color: #27ae60;"></i> Prima Conectare</h2>
+            <p>
+                Bun venit! <strong id="welcomeName"></strong>
+                <br><br>
+                Pentru motive de securitate, trebuie să vă schimbați parola înainte de a continua.
+            </p>
+
+            <div id="firstLoginError" class="first-login-error"></div>
+
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="newPassword"><i class="fas fa-lock"></i> Parolă nouă *</label>
+                    <input type="password" id="newPassword" placeholder="Introduceți parola nouă" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> Confirmați parola *</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirmați parola nouă" required>
+                </div>
+
+                <!-- Password Strength -->
+                <div class="password-strength">
+                    <label>Puterea parolei:</label>
+                    <div class="password-strength-bar">
+                        <div class="password-strength-fill" id="passwordStrength"></div>
+                    </div>
+                    <div class="password-strength-text" id="passwordStrengthText">Slabă</div>
+                </div>
+
+                <!-- Requirements -->
+                <div class="password-requirements">
+                    <div class="requirement" id="req-length">
+                        <i class="fas fa-times"></i>
+                        <span>Minimum 8 caractere</span>
+                    </div>
+                    <div class="requirement" id="req-upper">
+                        <i class="fas fa-times"></i>
+                        <span>Cel puțin o majusculă (A-Z)</span>
+                    </div>
+                    <div class="requirement" id="req-lower">
+                        <i class="fas fa-times"></i>
+                        <span>Cel puțin o minusculă (a-z)</span>
+                    </div>
+                    <div class="requirement" id="req-number">
+                        <i class="fas fa-times"></i>
+                        <span>Cel puțin o cifră (0-9)</span>
+                    </div>
+                    <div class="requirement" id="req-special">
+                        <i class="fas fa-times"></i>
+                        <span>Cel puțin un caracter special (@#$%)</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-change-password" id="changePasswordBtn" disabled>
+                    <i class="fas fa-check"></i> Schimbă Parolă
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import {
+            initStaffAuth,
+            loginStaff,
+            getCurrentSession,
+            changeStaffPassword,
+            getAllDepartments,
+            getStaffByDepartment
+        } from './app-staff-auth.js';
+
+        let currentSession = null;
+
+        // ── Initialize ──────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('[Login] Initializing...');
+            await initStaffAuth();
+            populateDepartments();
+        });
+
+        // ── Department change → populate users ──────────────────
+        document.getElementById('department').addEventListener('change', populateUsers);
+
+        // ── Populate departments ────────────────────────────────
+        function populateDepartments() {
+            const deptSelect = document.getElementById('department');
+            const departments = getAllDepartments();
+
+            deptSelect.innerHTML = '<option value="">-- Selectați departamentul --</option>';
+            departments.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.id;
+                option.textContent = `${dept.label}`;
+                deptSelect.appendChild(option);
+            });
+        }
+
+        // ── Populate users based on department ───────────────────
+        function populateUsers() {
+            const deptId = document.getElementById('department').value;
+            const userSelect = document.getElementById('username');
+
+            userSelect.innerHTML = '<option value="">-- Selectați utilizator --</option>';
+            const staff = getStaffByDepartment(deptId);
+            staff.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user.id;
+                option.textContent = `${user.name} (${user.username})`;
+                userSelect.appendChild(option);
+            });
+        }
+
+        // ── Password strength checker ───────────────────────────
+        function checkPasswordStrength(password) {
+            const requirements = {
+                length: password.length >= 8,
+                upper: /[A-Z]/.test(password),
+                lower: /[a-z]/.test(password),
+                number: /[0-9]/.test(password),
+                special: /[@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)
+            };
+
+            // Update UI
+            document.getElementById('req-length').classList.toggle('met', requirements.length);
+            document.getElementById('req-upper').classList.toggle('met', requirements.upper);
+            document.getElementById('req-lower').classList.toggle('met', requirements.lower);
+            document.getElementById('req-number').classList.toggle('met', requirements.number);
+            document.getElementById('req-special').classList.toggle('met', requirements.special);
+
+            // Calculate strength
+            const metRequirements = Object.values(requirements).filter(Boolean).length;
+            const strength = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('passwordStrengthText');
+
+            if (metRequirements <= 2) {
+                strength.className = 'password-strength-fill';
+                strengthText.textContent = 'Slabă';
+                return 0;
+            } else if (metRequirements <= 4) {
+                strength.className = 'password-strength-fill medium';
+                strengthText.textContent = 'Medie';
+                return 1;
+            } else {
+                strength.className = 'password-strength-fill strong';
+                strengthText.textContent = 'Puternică';
+                return 2;
+            }
+        }
+
+        // ── Monitor password input ──────────────────────────────
+        document.getElementById('newPassword').addEventListener('input', (e) => {
+            checkPasswordStrength(e.target.value);
+            updateChangePasswordBtn();
+        });
+
+        document.getElementById('confirmPassword').addEventListener('input', updateChangePasswordBtn);
+
+        function updateChangePasswordBtn() {
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const strength = checkPasswordStrength(newPass);
+            const allMet = newPass.length >= 8 &&
+                /[A-Z]/.test(newPass) &&
+                /[a-z]/.test(newPass) &&
+                /[0-9]/.test(newPass) &&
+                /[@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(newPass) &&
+                newPass === confirmPass;
+
+            document.getElementById('changePasswordBtn').disabled = !allMet;
+        }
+
+        // ── Handle login form submission ────────────────────────
+        document.getElementById('staffLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const deptId = document.getElementById('department').value;
+            const userId = parseInt(document.getElementById('username').value);
+            const password = document.getElementById('password').value;
+
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            const spinner = document.getElementById('loadingSpinner');
+
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            if (!deptId || !userId || !password) {
+                errorMsg.textContent = '❌ Completați toate câmpurile!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            document.getElementById('loginBtn').disabled = true;
+            spinner.style.display = 'block';
+
+            try {
+                const result = await loginStaff(deptId, userId, password);
+                
+                if (result.success) {
+                    currentSession = result.session;
+                    successMsg.textContent = '✅ Autentificare reușită!';
+                    successMsg.style.display = 'block';
+                    
+                    // Check if first login
+                    if (result.session.firstLogin) {
+                        setTimeout(() => {
+                            document.getElementById('loginContainer').style.display = 'none';
+                            document.getElementById('welcomeName').textContent = result.session.name;
+                            document.getElementById('firstLoginModal').classList.add('show');
+                        }, 800);
+                    } else {
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    }
+                } else {
+                    errorMsg.textContent = `❌ ${result.message}`;
+                    errorMsg.style.display = 'block';
+                    document.getElementById('loginBtn').disabled = false;
+                }
+            } catch (err) {
+                errorMsg.textContent = `❌ Eroare: ${err.message}`;
+                errorMsg.style.display = 'block';
+                document.getElementById('loginBtn').disabled = false;
+            } finally {
+                spinner.style.display = 'none';
+            }
+        });
+
+        // ── Handle change password form ─────────────────────────
+        document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const errorDiv = document.getElementById('firstLoginError');
+
+            errorDiv.style.display = 'none';
+
+            if (newPass !== confirmPass) {
+                errorDiv.textContent = '❌ Parolele nu se potrivesc!';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            document.getElementById('changePasswordBtn').disabled = true;
+
+            // Change password
+            const result = changeStaffPassword(currentSession.userId, 'Hestia@2025', newPass);
+
+            if (result.success) {
+                errorDiv.style.display = 'none';
+                document.getElementById('changePasswordBtn').textContent = '✅ Parolă schimbată!';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                errorDiv.textContent = `❌ ${result.message}`;
+                errorDiv.style.display = 'block';
+                document.getElementById('changePasswordBtn').disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
