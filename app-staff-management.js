@@ -117,20 +117,17 @@ function renderStaffList(contentDiv) {
     let html = `
         <div style="margin-bottom:20px;">
             <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-                <!-- Department Filter -->
                 <select id="deptFilter" style="padding:8px 12px;border:2px solid #ddd;border-radius:8px;font-size:13px;">
                     <option value="">-- Toate departamentele --</option>
                     ${departments.map(d => `<option value="${d.id}">${d.label}</option>`).join('')}
                 </select>
 
-                <!-- Status Filter -->
                 <select id="statusFilter" style="padding:8px 12px;border:2px solid #ddd;border-radius:8px;font-size:13px;">
                     <option value="all">Toți angajații</option>
                     <option value="active">Activi</option>
                     <option value="inactive">Inactivi</option>
                 </select>
 
-                <!-- Search -->
                 <input type="text" id="searchStaff" placeholder="Căutați angajat..." 
                     style="padding:8px 12px;border:2px solid #ddd;border-radius:8px;font-size:13px;flex:1;min-width:200px;">
 
@@ -435,11 +432,7 @@ function renderPermissionsManager(contentDiv) {
 function renderDepartmentPermissions(deptId, contentDiv) {
     const departments = getAllDepartments();
     const dept = departments.find(d => d.id === deptId);
-    const allModules = getModule('*') ? null : Object.keys(require('./app-permissions.js').ACTION_PERMISSIONS)
-        .filter((key, idx) => idx < 10); // Get first 10 unique modules
-
-    // Simplify: list all module keys from department
-    const moduleKeys = Object.keys(dept.modules || {});
+    
     const detailsDiv = contentDiv.querySelector('#permissionDetails');
 
     let html = `
@@ -532,7 +525,7 @@ function openStaffDetailsModal(staffId) {
         <div style="background:white;border-radius:16px;padding:30px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
                 <h2 style="color:#008080;margin:0;">${staff.name}</h2>
-                <button style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;" onclick="this.closest('div').parentElement.remove();">&times;</button>
+                <button style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;" class="close-modal-btn">&times;</button>
             </div>
 
             <div style="background:#f0f8f8;padding:14px;border-radius:10px;margin-bottom:16px;">
@@ -568,8 +561,12 @@ function openStaffDetailsModal(staffId) {
         </div>`;
 
     document.body.appendChild(modal);
+
+    const closeModal = () => modal.remove();
+    
+    modal.querySelector('.close-modal-btn').onclick = closeModal;
     modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.remove();
+        if (e.target === modal) closeModal();
     });
 }
 

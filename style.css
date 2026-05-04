@@ -1,540 +1,336 @@
+/* ══════════════════════════════════════════════════════════
+   HESTIA HMS — style.css (v3.3 — Sidebar Fix + Lang Dropdown)
+══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap');
+
 :root {
-    --hestia-green: #008080;
-    --hestia-brown: #5D3A1A;
-    --hestia-bg: #F4F7F6;
-    --text-dark: #1A1A1A;
-    --white: #FFFFFF;
+    --hestia-green:      #008080;
+    --hestia-green-dark: #005f5f;
+    --hestia-green-mid:  #006d6d;
+    --hestia-accent:     #e67e22;
+    --hestia-bg:         #f0f4f4;
+    --hestia-card:       #ffffff;
+    --text-dark:         #1a2e2e;
+    --text-mid:          #4a6060;
+    --text-light:        #8aabab;
+    --sidebar-w:         64px;
+    --sidebar-w-open:    250px;
+    --transition:        0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius:            14px;
+    --shadow:            0 2px 12px rgba(0,128,128,0.10);
 }
 
-* { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-    font-family: 'Segoe UI', Arial, sans-serif; 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    background: var(--hestia-bg);
+    color: var(--text-dark);
+    overflow-x: hidden;
 }
 
-body { 
-    background-color: var(--hestia-bg); 
-    display: flex; 
-    min-height: 100vh; 
+/* ══════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════ */
+#app { display: flex; min-height: 100vh; }
+
+main { display: flex; flex: 1; min-width: 0; }
+
+#dynamicContent {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 36px;
+    min-height: 100vh;
+    transition: padding var(--transition);
 }
 
-/* ── SIDEBAR ── */
-.sidebar {
-    width: 260px;
-    background-color: var(--hestia-green);
-    height: 100vh;
-    padding: 20px;
-    position: fixed;
-    z-index: 100;
+/* ══════════════════════════════════════════════
+   SIDEBAR HOLDER — controlează lățimea layoutului
+══════════════════════════════════════════════ */
+#sidebar-holder {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    transition: width var(--transition);
+    position: relative;
+    /* NU punem overflow:hidden aici — ar tăia dropdown-ul */
+    z-index: 200;
+}
+
+#sidebar-holder:hover {
+    width: var(--sidebar-w-open);
+}
+
+/* ══════════════════════════════════════════════
+   SIDEBAR INTERN — fix poziție fixă
+══════════════════════════════════════════════ */
+#hestiaSidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--hestia-green) 0%, var(--hestia-green-dark) 100%);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    overflow-y: auto;
+    position: fixed;
+    top: 0; left: 0;
+    /* ══ CRITIC: overflow:visible pentru dropdown ══ */
+    overflow: visible;
+    transition: width var(--transition);
+    z-index: 500;
+    box-shadow: 4px 0 20px rgba(0,80,80,0.18);
 }
 
-/* Scrollbar Sidebar Uniform */
-.sidebar::-webkit-scrollbar { 
-    width: 5px; 
+#sidebar-holder:hover #hestiaSidebar {
+    width: var(--sidebar-w-open);
 }
 
-.sidebar::-webkit-scrollbar-thumb { 
-    background: rgba(255,255,255,0.2); 
-    border-radius: 10px; 
+/* ── Header ── */
+.sidebar-header {
+    padding: 18px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    overflow: hidden;   /* header poate tăia — nu are dropdown */
+    min-height: 80px;
 }
 
-.logo-container { 
-    width: 100%; 
-    text-align: center; 
-    margin-bottom: 8px; 
-}
-
-#mainLogo { 
-    width: 100%; 
-    max-width: 180px; 
-    border-radius: 10px; 
-}
-
-nav { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 6px; 
-}
-
-.nav-link {
-    background: transparent;
-    border: none;
-    color: white;
-    text-align: left;
-    padding: 12px 15px;
-    font-size: 15px;
-    cursor: pointer;
-    border-radius: 10px;
+.sidebar-logo-wrapper {
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: background 0.2s, border-left 0.2s;
+    justify-content: center;
     width: 100%;
-    font-weight: 500;
+    padding: 0 12px;
 }
 
-.nav-link i { 
-    width: 18px; 
-    text-align: center; 
-    flex-shrink: 0; 
-}
-
-.nav-link:hover { 
-    background: rgba(255,255,255,0.2); 
-}
-
-.nav-link.active {
-    background: rgba(255,255,255,0.25);
-    border-left: 4px solid white;
-    padding-left: 11px;
-    font-weight: bold;
-}
-
-/* Stil specific pentru butonul de deconectare în sidebar */
-#navLogout:hover {
-    background: rgba(192, 57, 43, 0.8) !important;
-    border-color: #c0392b !important;
-}
-
-/* ── LANGUAGE SELECTOR ── */
-.lang-container-sidebar { 
-    padding: 10px 15px; 
-    margin-top: auto; 
-    position: relative;
-    z-index: 101;
-}
-
-.lang-selected-sidebar {
-    background: rgba(255, 255, 255, 0.05); 
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white; 
-    padding: 10px; 
-    border-radius: 10px; 
-    cursor: pointer; 
-    font-size: 13px;
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
-    transition: all 0.3s ease;
-    user-select: none;
-    position: relative;
-}
-
-.lang-selected-sidebar:hover { 
-    background: rgba(255, 255, 255, 0.15);
-    transform: scale(1.02);
-}
-
-.lang-dropdown-sidebar {
-    position: absolute; 
-    bottom: calc(100% + 8px); 
-    left: 15px; 
-    right: 15px;
-    background: #1a1a2e; 
-    border: 2px solid rgba(255, 255, 255, 0.2); 
+.sidebar-logo-wrapper img {
+    width: 38px; height: 38px;
+    object-fit: contain;
     border-radius: 10px;
-    display: none;
-    z-index: 2000;
-    max-height: 280px; 
-    overflow-y: auto;
-    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.6);
+    flex-shrink: 0;
+    transition: width var(--transition), height var(--transition);
+}
+
+#sidebar-holder:hover .sidebar-logo-wrapper img {
+    width: 44px; height: 44px;
+}
+
+/* ── Texte ascunse în sidebar colapsat ── */
+.sb-text {
     opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.3s ease;
-    pointer-events: none;
-}
-
-.lang-dropdown-sidebar.show { 
-    display: block !important;
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-.lang-opt { 
-    padding: 12px 15px; 
-    color: rgba(255, 255, 255, 0.75); 
-    cursor: pointer; 
-    font-size: 14px; 
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-    transition: all 0.2s ease;
-    border-left: 3px solid transparent;
+    overflow: hidden;
     white-space: nowrap;
+    max-width: 0;
+    display: inline-block;
+    vertical-align: middle;
+    transition: opacity var(--transition), max-width var(--transition);
 }
 
-.lang-opt:hover { 
-    background: rgba(45, 106, 79, 0.4);
+#sidebar-holder:hover .sb-text {
+    opacity: 1;
+    max-width: 200px;
+}
+
+.sidebar-header h2,
+.sidebar-subtitle {
     color: white;
-    border-left-color: #52b788;
-    padding-left: 18px;
+    text-align: center;
+    margin-top: 6px;
 }
 
-.lang-opt.active {
-    background: rgba(45, 106, 79, 0.6);
-    color: #52b788;
-    font-weight: bold;
-    border-left-color: #52b788;
-    padding-left: 18px;
+#sidebar-holder:hover .sidebar-header h2 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
-/* Scrollbar pentru dropdown */
-.lang-dropdown-sidebar::-webkit-scrollbar {
-    width: 6px;
+#sidebar-holder:hover .sidebar-subtitle {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.5;
 }
 
-.lang-dropdown-sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 10px;
+/* ── Menu ── */
+.sidebar-menu {
+    flex: 1;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;   /* menu poate tăia */
 }
 
-.lang-dropdown-sidebar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
-}
-
-/* ── MAIN CONTENT ── */
-.main-content { 
-    margin-left: 260px; 
-    padding: 36px 40px; 
-    width: calc(100% - 260px); 
-    min-height: 100vh; 
-}
-
-.main-header { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    margin-bottom: 32px; 
-}
-
-h1 { 
-    font-size: 30px; 
-    color: var(--hestia-green); 
-    font-weight: 700; 
-}
-
-/* ── BUTTONS ── */
-.btn-primary {
-    background-color: var(--hestia-brown);
-    color: var(--white);
-    padding: 11px 20px;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
+.sb-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0 13px 20px;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-    display: inline-flex;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    background: none;
+    text-align: left;
+    width: 100%;
+    outline: none;
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: background var(--transition), color var(--transition);
+}
+
+.sb-menu-item i {
+    width: 24px; font-size: 17px;
+    text-align: center; flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.sb-menu-item:hover { background: rgba(255,255,255,0.10); color: white; }
+.sb-menu-item:hover i { transform: scale(1.15); }
+
+.sb-menu-item.active {
+    background: rgba(255,255,255,0.16);
+    color: white; font-weight: 700;
+}
+
+.sb-menu-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 4px;
+    background: var(--hestia-accent);
+    border-radius: 0 4px 4px 0;
+}
+
+/* ── Footer ── */
+.sidebar-footer {
+    padding: 12px 10px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* NU overflow:hidden — conține butonul dropdown */
+    overflow: visible;
+    background: rgba(0,0,0,0.08);
+}
+
+.sb-lang-container {
+    position: relative;
+}
+
+/* ── Buton limbă ── */
+.sb-lang-btn {
+    display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.btn-primary:hover { 
-    background-color: #4a2e15; 
-}
-
-.btn-primary:active { 
-    transform: scale(0.98); 
-}
-
-.btn-confirm {
-    background-color: var(--hestia-brown);
-    color: var(--white);
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-}
-
-.btn-confirm:hover { 
-    background-color: #4a2e15; 
-}
-
-.btn-confirm:active { 
-    transform: scale(0.98); 
-}
-
-/* Stil Butoane Acțiuni Tabele (Edit/Del) */
-.btn-action {
-    background: #f0f0f0;
-    border: 1px solid #ddd;
+    width: 100%;
+    padding: 9px 10px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 8px;
-    padding: 8px 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    color: var(--text-dark);
-}
-
-.btn-action:hover { 
-    background: var(--hestia-green); 
-    color: white; 
-    border-color: var(--hestia-green); 
-}
-
-.btn-action.del:hover { 
-    background: #c0392b; 
-    border-color: #c0392b; 
-    color: white; 
-}
-
-/* ── DASHBOARD TABLE ── */
-.hestia-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--white);
-    border: 2px solid var(--hestia-green);
-    border-radius: 12px;
-    overflow: hidden;
-    table-layout: fixed;
-}
-
-.hestia-table th {
-    background: var(--hestia-green);
-    color: var(--white);
-    padding: 14px 16px;
-    font-size: 15px;
-    text-align: left;
-}
-
-.hestia-table td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 15px;
-    color: var(--text-dark);
-    word-wrap: break-word;
-    vertical-align: middle;
-}
-
-.hestia-table tr:last-child td { 
-    border-bottom: none; 
-}
-
-.hestia-table tr:hover td { 
-    background: #f9fffe; 
-}
-
-/* ── ROOM GRID CARDS ── */
-.room-grid-card {
-    background: #eafaf1;
-    border-radius: 12px;
-    border: 2px solid var(--hestia-green);
-    padding: 12px 8px;
-    cursor: pointer;
-    text-align: center;
-    transition: transform 0.15s, box-shadow 0.15s;
-    position: relative;
-}
-
-.room-grid-card:hover { 
-    transform: translateY(-3px); 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-}
-
-/* ── MODALS ── */
-.modal-overlay {
-    display: none; 
-    position: fixed;
-    top: 0; 
-    left: 0;
-    width: 100%; 
-    height: 100%;
-    background: rgba(0,0,0,0.65);
-    z-index: 2000;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 60px 20px;
-    overflow-y: auto;
-}
-
-.modal-content {
-    background: var(--white);
-    width: 100%;
-    max-width: 600px;
-    border-radius: 14px;
-    border: 3px solid var(--hestia-green);
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    margin: auto;
-}
-
-.modal-body { 
-    padding: 28px 32px; 
-}
-
-.modal-header {
-    background: var(--hestia-green);
-    color: var(--white);
-    padding: 18px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.close-btn { 
-    cursor: pointer; 
-    font-size: 28px; 
-    line-height: 1; 
-    opacity: 0.85; 
-    transition: opacity 0.2s; 
-}
-
-.close-btn:hover { 
-    opacity: 1; 
-}
-
-/* ── FORMS ── */
-.form-group { 
-    margin-bottom: 20px; 
-}
-
-.form-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 7px;
-    font-size: 16px;
-    color: var(--hestia-green);
-}
-
-.hestia-input,
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="number"],
-select {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #ccc;
-    border-radius: 10px;
-    font-size: 15px;
-    background: white;
-    outline: none;
-    transition: border-color 0.2s;
-}
-
-.hestia-input:focus,
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="number"]:focus,
-select:focus { 
-    border-color: var(--hestia-green); 
-}
-
-/* ── LOGIN PAGE SPECIFIC ── */
-.login-body {
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, var(--hestia-green) 0%, #004d4d 100%);
-}
-
-.login-card {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-}
-
-/* ── TIMELINE ── */
-.timeline-scroll-wrapper {
-    overflow: auto;
-    max-height: 72vh;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    position: relative;
-}
-
-.timeline-table-v2 {
-    border-collapse: separate;
-    border-spacing: 0;
-    background: white;
-    width: 100%;
-}
-
-.timeline-table-v2 thead th {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--hestia-green);
     color: white;
-    border-bottom: 2px solid rgba(0,0,0,0.1);
-}
-
-.sticky-col {
-    position: sticky;
-    left: 0;
-    background: #f9f9f9 !important;
-    font-weight: bold;
-    z-index: 6;
-    border-right: 2px solid var(--hestia-green) !important;
-    min-width: 80px;
-    padding: 10px;
-}
-
-thead .sticky-col { 
-    z-index: 15 !important; 
-}
-
-.timeline-cell-v2 {
-    height: 40px;
-    min-width: 36px;
     cursor: pointer;
-    border: 1px solid #eee;
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;   /* textul e .sb-text — nu overflow */
     transition: background 0.2s;
 }
 
-.timeline-cell-v2:hover { 
-    background: #f0f0f0; 
+.sb-lang-btn:hover { background: rgba(255,255,255,0.22); }
+
+/* ── Logout ── */
+.sb-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 10px;
+    background: rgba(192,57,43,0.85);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    overflow: hidden;
+    transition: background 0.2s;
 }
 
-/* ── RESPONSIVE ── */
-@media (max-width: 1024px) {
-    .sidebar { 
-        width: 220px; 
-    }
-    
-    .main-content { 
-        margin-left: 220px; 
-        width: calc(100% - 220px); 
-        padding: 24px 28px; 
-    }
+.sb-logout-btn:hover { background: #c0392b; }
+
+/* ══════════════════════════════════════════════
+   CARDS & COMPONENTS
+══════════════════════════════════════════════ */
+.hestia-card {
+    background: var(--hestia-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
 }
 
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.btn-primary {
+    background: linear-gradient(135deg, var(--hestia-green), var(--hestia-green-dark));
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s, transform 0.1s;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════ */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+.modal-overlay.active { display: flex; }
+
+/* ══════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #b2d4d4; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--hestia-green); }
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.35s ease both; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    .sidebar { 
-        width: 70px; 
-        padding: 16px 10px; 
+    :root {
+        --sidebar-w: 0px;
+        --sidebar-w-open: 240px;
     }
-    
-    .nav-link span, 
-    .logo-container span { 
-        display: none; 
-    }
-    
-    .nav-link { 
-        justify-content: center; 
-        padding: 15px; 
-    }
-    
-    .main-content { 
-        margin-left: 70px; 
-        width: calc(100% - 70px); 
-    }
-    
-    .main-header { 
-        flex-direction: column; 
-        align-items: flex-start; 
-        gap: 15px; 
-    }
+    #sidebar-holder { width: 0; }
+    #sidebar-holder:hover { width: var(--sidebar-w-open); }
+    #hestiaSidebar { box-shadow: 4px 0 30px rgba(0,0,0,0.3); }
+    #dynamicContent { padding: 20px 16px; }
 }

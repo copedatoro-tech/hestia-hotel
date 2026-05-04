@@ -1,187 +1,477 @@
-// HESTIA i18n — Deutsch (de)
+// ============================================================
+// HESTIA HMS — de.js (Deutsch — Vollständig, v4)
+// Acoperă TOATE textele vizibile din toate paginile aplicației:
+// Dashboard, Rezervări, Comunicare, Setări (Servicii, Departamente,
+// Camere, Personal, Orare), Sidebar, Modals, Task-uri, Timeline.
+// ============================================================
+
 export default {
-  // Navigation
-  nav_dashboard:    "Armaturenbrett",
-  nav_reservations: "Reservierungen",
-  nav_communication: "Kommunikation",
-  nav_settings:     "Einstellungen",
-  nav_rooms:        "Zimmer",
-  nav_services:     "Dienstleistungen",
-  nav_schedule:     "Zeitplan Einstellungen",
-  nav_logout:       "Abmelden",
-  
-  // Greeting & Buttons
-  greeting:         "Willkommen!",
-  dashboard_title:  "Armaturenbrett",
-  btn_new_reservation: "Neue Reservierung",
-  
-  // Table Columns
-  col_room:         "Zimmer",
-  col_guest:        "Gast",
-  col_status:       "Status",
-  col_price_night:  "Preis/Nacht",
-  
-  // Status
-  status_occupied:  "Besetzt",
-  status_available: "Verfügbar",
-  status_free:      "Frei",
-  
-  // General
-  until:            "bis",
-  reserved_from:    "Reserviert ab",
-  conflict_badge:   "Zeitplankonflikt(e) erkannt!",
-  open_schedule:    "Zeitplan Öffnen",
-  
-  // Reservations Page
-  page_reservations_title: "Reservierungsplanung",
-  view_month:       "Monat",
-  view_3months:     "3 Monate",
-  legend_occupied:  "Besetzt",
-  legend_available: "Verfügbar",
-  
-  // Rooms Page
-  page_rooms_title: "Zimmerverwaltung",
-  btn_add_room:     "Zimmer Hinzufügen",
-  rooms_count:      "Hotelzimmer",
-  rooms_label:      "Zimmer",
-  click_details:    "Klicken Sie für Details",
-  room_detail_title:"Zimmer",
-  room_number:      "Zimmernummer",
-  room_type:        "Zimmertyp",
-  price_per_night:  "Preis / Nacht",
-  price_ron:        "Preis pro Nacht (RON)",
-  period:           "Zeitraum",
-  
-  // Room Types
-  room_type_single: "Einzelzimmer",
-  room_type_double: "Doppelzimmer",
-  room_type_twin:   "Zweibettzimmer",
-  room_type_vip:    "VIP Suite",
-  room_type_junior: "Junior Suite",
-  room_type_pent:   "Penthouse",
-  room_type_family: "Familienzimmer",
-  room_type_other:  "Sonstiges",
-  
-  // Room Services
-  active_services:  "Aktive Dienstleistungen",
-  no_services:      "Keine Dienstleistungen zugewiesen",
-  btn_edit_room:    "Zimmer Bearbeiten",
-  btn_release_room: "Zimmer Freigeben",
-  btn_save_changes: "Änderungen Speichern",
-  btn_add_room_confirm: "Zimmer Hinzufügen",
-  
-  // Room Validations
-  confirm_release:  "Zimmer freigeben",
-  confirm_delete_room: "Zimmer löschen",
-  cant_delete_occupied: "Sie können ein belegtes Zimmer nicht löschen!",
-  room_num_exists:  "Zimmernummer existiert bereits!",
-  fill_all_fields:  "Füllen Sie alle Felder aus!",
-  
-  // Services Page
-  page_services_title: "Besondere Dienstleistungen",
-  btn_add_service:  "Dienstleistung Hinzufügen",
-  catalog_title:    "Dienstleistungskatalog",
-  services_per_room:"Dienstleistungen pro Zimmer",
-  no_rooms_occupied:"Derzeit keine belegten Zimmer.",
-  
-  // Service Details
-  service_name:        "Name der Dienstleistung",
-  service_name_ph:     "z.B.: Massage, Frühstück, Spa...",
-  service_price:       "Preis (RON)",
-  pricing_mode:        "Preisgestaltungsmodus",
-  
-  // Pricing
-  pricing_per_service: "pro Dienstleistung",
-  pricing_per_person:  "pro Person",
-  pricing_per_hour:    "pro Stunde",
-  pricing_per_night:   "pro Nacht",
-  pricing_custom:      "benutzerdefiniert",
-  
-  // Service Availability
-  available_hours:  "verfügbar",
-  available_from:   "Verfügbar ab",
-  available_until:  "Verfügbar bis",
-  
-  // Service Modals
-  modal_edit_service:   "Dienstleistung Bearbeiten",
-  modal_add_service:    "Neue Dienstleistung Hinzufügen",
-  btn_add_service_confirm: "Dienstleistung Hinzufügen",
-  confirm_delete_service: "Diese Dienstleistung aus dem Katalog löschen?",
-  
-  // Custom Service Pricing
-  modal_modify_service: "Dienstleistung im Zimmer Ändern",
-  for_room:            "für Zimmer",
-  catalog_defaults:    "Standardwerte aus dem Katalog",
-  catalog_price:       "Katalog",
-  custom_price_label:  "Benutzerdefinierter Preis",
-  custom_price:        "Benutzerdefinierter Preis (RON)",
-  custom_price_hint:   "Lassen Sie leer, um den Katalogpreis zu verwenden",
-  custom_pricing_mode: "Benutzerdefinierter Preisgestaltungsmodus",
-  custom_note:         "Notiz / Grund für Änderung",
-  custom_note_ph:      "z.B.: 20% Treurabatt, kostenlose Aktualisierung...",
-  custom_note_hint:    "optional",
-  btn_reset:           "Zurücksetzen",
-  
-  // Schedule Page
-  page_schedule_title: "Einstellungen für Dienstleistungszeitplan",
-  today_label:         "Heute",
-  no_conflicts:        "Keine Konflikte — der heutige Zeitplan ist sauber!",
-  schedule_conflicts:  "Zeitplankonflikt(e)",
-  reschedule_hint:     "Besuchen Sie die Seite Dienstleistungen, um neu zu planen.",
-  chronological_list:  "Chronologische Liste",
-  no_schedule:         "Kein Zeitplan.",
-  no_schedule_hint:    "Weisen Sie Dienstleistungen mit Zeiten auf der Seite Dienstleistungen zu.",
-  timeline_title:      "Zeitstrahl nach Stunden",
-  
-  // Conflicts & Scheduling
-  conflicts_title:  "Zeitplankonflikte:",
-  updated_at:       "Aktualisiert",
-  hour_label:       "Stunde:",
-  btn_modify:       "Ändern",
-  conflict_label:   "Konflikt!",
-  drag_to_select:   "Ziehen Sie, um den Zeitraum auszuwählen",
-  working_hours:    "Aktive Arbeitszeiten",
-  
-  // Reservation Modal
-  modal_new_reservation_title: "Neue Reservierung",
-  label_guest_name:     "Name des Gastes",
-  label_guest_name_ph:  "Geben Sie den vollständigen Namen ein",
-  label_room_select:    "Zimmernummer",
-  label_check_in:       "Ankunftsdatum",
-  label_check_out:      "Abreisedatum",
-  choose_date:          "Datum wählen",
-  btn_confirm_reservation: "Reservierung Bestätigen",
-  pick_date:            "Datum wählen",
-  fill_name_dates:      "Füllen Sie Name und Daten aus!",
-  
-  // Logout
-  logout:              "Abmelden",
-  logout_confirm:      "Sind Sie sicher, dass Sie sich abmelden möchten?",
-  
-  // View Labels
-  view_dashboard:     "Armaturenbrett Anzeigen",
-  view_reservations:  "Reservierungen Anzeigen",
-  view_messages:      "Nachrichten Anzeigen",
-  view_settings:      "Einstellungen Anzeigen",
-  
-  // Room & Services
-  room:               "Zimmer",
-  rm:                 "Zi",
-  type:               "Typ",
-  actions:            "Aktionen",
-  edit:               "Bearbeiten",
-  price:              "Preis",
-  
-  // Months
-  months: [
-    "Januar","Februar","März","April","Mai","Juni",
-    "Juli","August","September","Oktober","November","Dezember"
-  ],
-  
-  months_short: [
-    "Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"
-  ],
-  
-  // Number & Date Helpers
-  number_short:     "Nr.",
+
+    // ════════════════════════════════════════════════════════
+    // NAVIGARE / SIDEBAR
+    // ════════════════════════════════════════════════════════
+    nav_dashboard:      "Dashboard",
+    nav_reservations:   "Reservierungen",
+    nav_communication:  "Kommunikation",
+    nav_settings:       "Einstellungen",
+    nav_rooms:          "Zimmer",
+    nav_services:       "Dienstleistungen",
+    nav_schedule:       "Zeitpläne",
+    nav_logout:         "Abmelden",
+    nav_subscriptions:  "Abonnements",
+    logout_confirm:     "Möchten Sie sich wirklich abmelden?",
+    sidebar_subtitle:   "Hotelmanagementsystem",
+
+    // ════════════════════════════════════════════════════════
+    // SETĂRI GENERALE
+    // ════════════════════════════════════════════════════════
+    settings_title:  "Systemkonfiguration",
+    departments_tab: "Abteilungen",
+    staff_tab:       "Personal",
+
+    // ════════════════════════════════════════════════════════
+    // GENERAL / BUTOANE / MESAJE
+    // ════════════════════════════════════════════════════════
+    greeting:          "Willkommen!",
+    dashboard_title:   "Dashboard",
+    loading:           "Wird geladen…",
+    success_save:      "Erfolgreich gespeichert!",
+    error_occurred:    "Ein Fehler ist aufgetreten",
+    btn_cancel:        "Abbrechen",
+    btn_delete:        "Löschen",
+    btn_update:        "Aktualisieren",
+    btn_save:          "Speichern",
+    btn_create:        "Erstellen",
+    btn_close:         "Schließen",
+    btn_edit:          "Bearbeiten",
+    btn_add:           "Hinzufügen",
+    btn_confirm:       "Bestätigen",
+    btn_reset:         "Zurücksetzen",
+    btn_modify:        "Ändern",
+    confirm_delete:    "Löschen",
+    none_option:       "Keiner",
+    auto_generated:    "automatisch generiert",
+    auto_gen_hint:     "Leer lassen für automatische Generierung",
+    actions:           "Aktionen",
+    total:             "gesamt",
+    unknown:           "Unbekannt",
+    today:             "Heute",
+    yesterday:         "Gestern",
+    edit:              "Bearbeiten",
+    delete:            "Löschen",
+    save:              "Speichern",
+    cancel:            "Abbrechen",
+    yes:               "Ja",
+    no:                "Nein",
+    optional:          "optional",
+    required_field:    "Pflichtfeld",
+    no_data:           "Keine Daten verfügbar",
+
+    // ════════════════════════════════════════════════════════
+    // DASHBOARD
+    // ════════════════════════════════════════════════════════
+    recent_reservations:          "Reservierungen",
+    no_reservations:              "Keine Reservierungen vorhanden.",
+    rooms_configured:             "Im System konfiguriert",
+    occupancy:                    "Auslastung",
+    ready_checkin:                "Bereit zum Check-in",
+    revenue:                      "Aktiver Umsatz",
+    from_total_price:             "Vom Gesamtpreis",
+    occupancy_rate:               "Hotelbelegung",
+    checkin_today:                "Check-in heute",
+    checkout_today:               "Check-out heute",
+    total_rooms:                  "Zimmer gesamt",
+    occupied_rooms:               "Belegte Zimmer",
+    available_rooms:              "Verfügbare Zimmer",
+    active_revenue:               "Aktiver Umsatz",
+    hotel_occupancy_bar:          "Hotelbelegung",
+    dashboard_quick_new_res:      "Neue Reservierung",
+    dashboard_quick_new_task:     "Neue Aufgabe",
+
+    // ════════════════════════════════════════════════════════
+    // REZERVĂRI / TIMELINE
+    // ════════════════════════════════════════════════════════
+    btn_new_reservation:          "Neue Reservierung",
+    edit_reservation:             "Reservierung bearbeiten",
+    btn_confirm_reservation:      "Reservierung bestätigen",
+    fill_name_dates:              "Bitte alle Felder ausfüllen!",
+    reservations_title:           "Reservierungsplanung",
+    timeline_title:               "Zeitstrahl",
+    no_rooms_configured:          "Keine Zimmer konfiguriert",
+    go_to_settings:               "Zu den Einstellungen",
+    jump_to_date:                 "Zum Datum springen:",
+    today_btn:                    "Heute",
+    new_reservation_btn:          "Neue Reservierung",
+    drag_to_select:               "Ziehen zum Auswählen",
+    legend_confirmed:             "Bestätigt",
+    legend_checkedin:             "Eingecheckt",
+    legend_pending:               "Ausstehend",
+    legend_cancelled:             "Storniert",
+    room_col_header:              "ZIMMER",
+    // Modal rezervare
+    modal_new_reservation:        "Neue Reservierung",
+    modal_edit_reservation:       "Reservierung bearbeiten",
+    label_guest_name:             "Vollständiger Name",
+    label_guest_name_ph:          "Vollständigen Namen eingeben",
+    label_email:                  "E-Mail",
+    label_email_ph:               "z.B. gast@beispiel.de",
+    label_phone:                  "Telefon",
+    label_phone_ph:               "z.B. +49 151 12345678",
+    label_address:                "Adresse",
+    label_address_ph:             "z.B. Musterstraße 5, Berlin",
+    label_room_select:            "Zimmer",
+    label_check_in:               "Anreisedatum",
+    label_check_out:              "Abreisedatum",
+    label_adults:                 "Erwachsene",
+    label_children:               "Kinder",
+    label_total_price:            "Gesamtpreis (RON)",
+    label_total_price_ph:         "Berechneter oder manueller Preis",
+    label_notes:                  "Bemerkungen",
+    label_notes_ph:               "Besondere Wünsche, Allergien usw.",
+    label_status:                 "Status",
+    choose_date:                  "Datum auswählen",
+    pick_date:                    "Datum auswählen",
+    nights:                       "Nächte",
+    save_reservation:             "Änderungen speichern",
+    confirm_reservation:          "Reservierung bestätigen",
+    delete_reservation:           "Reservierung löschen",
+    confirm_delete_reservation:   "Reservierung für \"{name}\" löschen?",
+    err_enter_guest:              "Bitte Gastnamen eingeben.",
+    err_select_room:              "Bitte ein Zimmer auswählen.",
+    err_enter_checkin:            "Bitte Check-in-Datum eingeben.",
+    err_enter_checkout:           "Bitte Check-out-Datum eingeben.",
+    err_checkout_after:           "Check-out muss nach Check-in liegen.",
+    guest_data_section:           "Gastdaten",
+    reservation_details:          "Reservierungsdetails",
+    until:                        "bis",
+    reserved_from:                "Reserviert ab",
+
+    // ════════════════════════════════════════════════════════
+    // COLOANE TABEL
+    // ════════════════════════════════════════════════════════
+    col_room:        "Zimmer",
+    col_guest:       "Gast",
+    col_status:      "Status",
+    col_price_night: "Preis/Nacht",
+    col_checkin:     "Anreise",
+    col_checkout:    "Abreise",
+    col_actions:     "Aktionen",
+
+    // ════════════════════════════════════════════════════════
+    // STATUSURI
+    // ════════════════════════════════════════════════════════
+    status_occupied:         "Belegt",
+    status_available:        "Verfügbar",
+    status_free:             "Frei",
+    status_cleaning:         "Reinigung",
+    status_maintenance:      "Wartung",
+    status_confirmed:        "Bestätigt",
+    status_pending:          "Ausstehend",
+    status_cancelled:        "Storniert",
+    status_checkedin:        "Eingecheckt",
+    status_confirmed_emoji:  "✅ Bestätigt",
+    status_pending_emoji:    "⏳ Ausstehend",
+    status_checkedin_emoji:  "🏨 Eingecheckt",
+    status_cancelled_emoji:  "❌ Storniert",
+
+    // ════════════════════════════════════════════════════════
+    // CAMERE (Setări → Tab Camere)
+    // ════════════════════════════════════════════════════════
+    page_rooms_title:     "Zimmerverwaltung",
+    btn_add_room:         "Neues Zimmer",
+    btn_add_room_confirm: "Zimmer hinzufügen",
+    room_number:          "Zimmernummer",
+    room_num_ph:          "z.B. 101",
+    floor_label:          "Etage",
+    floor_ph:             "z.B. 1",
+    room_type:            "Zimmertyp",
+    specify_type:         "Typ angeben",
+    custom_type_ph:       "z.B. Bungalow mit Privatpool",
+    adults_capacity:      "Kapazität Erwachsene",
+    children_capacity:    "Kapazität Kinder",
+    adults:               "Erwachsene",
+    children:             "Kinder",
+    night:                "Nacht",
+    price_per_night:      "Preis (RON/Nacht)",
+    facilities_label:     "Ausstattung",
+    edit_room:            "Zimmer bearbeiten",
+    add_room:             "Neues Zimmer",
+    confirm_delete_room:  "Zimmer löschen",
+    no_rooms_yet:         "Noch keine Zimmer vorhanden. Fügen Sie das erste Zimmer hinzu.",
+    fill_room_num:        "Bitte geben Sie die Zimmernummer ein!",
+    fill_valid_price:     "Bitte geben Sie einen gültigen Preis ein (≥ 0)!",
+    room:                 "Zimmer",
+    // Tipuri camere
+    room_type_single:     "Einzelzimmer Standard",
+    room_type_double_std: "Doppelzimmer Standard",
+    room_type_double_mat: "Doppelzimmer Matrimonial",
+    room_type_twin:       "Zweibettzimmer",
+    room_type_triple:     "Dreibettzimmer",
+    room_type_family:     "Familienzimmer (2+2)",
+    room_type_junior:     "Junior Suite",
+    room_type_suite:      "Suite",
+    room_type_pres:       "Präsidentensuite",
+    room_type_apartment:  "Apartment",
+    room_type_studio:     "Studio",
+    room_type_bungalow:   "Bungalow",
+    room_type_villa:      "Villa",
+    room_type_deluxe:     "Deluxe-Zimmer",
+    room_type_seaview:    "Zimmer mit Meerblick",
+    room_type_mtnview:    "Zimmer mit Bergblick",
+    room_type_other:      "Sonstiges (manuell eingeben)",
+    // Facilități
+    facility_wifi:        "WLAN",
+    facility_balcony:     "Balkon",
+    facility_bathtub:     "Badewanne",
+    facility_shower:      "Dusche",
+    facility_ac:          "Klimaanlage",
+    facility_smarttv:     "Smart-TV",
+    facility_minibar:     "Minibar",
+    facility_safe:        "Safe",
+    facility_seaview:     "Meerblick",
+    facility_mtnview:     "Bergblick",
+    facility_jacuzzi:     "Jacuzzi",
+    facility_terrace:     "Privatterrasse",
+
+    // ════════════════════════════════════════════════════════
+    // SERVICII (Setări → Tab Servicii)
+    // ════════════════════════════════════════════════════════
+    page_services_title:     "Sonderleistungen",
+    btn_add_service:         "Neue Leistung",
+    btn_add_service_confirm: "Leistung hinzufügen",
+    service_name:            "Leistungsname",
+    service_name_ph:         "z.B. Zimmerservice",
+    service_price:           "Preis (RON)",
+    pricing_mode:            "Abrechnungsart",
+    custom_pricing_mode:     "Benutzerdefiniertes Label",
+    custom_label_ph:         "z.B. pro Paket",
+    dept_responsible:        "Verantwortliche Abteilung",
+    modal_edit_service:      "Leistung bearbeiten",
+    modal_add_service:       "Neue Leistung",
+    confirm_delete_service:  "Diese Leistung aus dem Katalog löschen?",
+    fill_service_name:       "Bitte geben Sie den Leistungsnamen ein!",
+    pricing_per_service:     "pro Leistung",
+    pricing_per_day:         "pro Tag",
+    pricing_per_night_svc:   "pro Nacht",
+    pricing_per_hour:        "pro Stunde",
+    pricing_per_person:      "pro Person",
+    pricing_custom:          "Benutzerdefiniert (manuell eingeben)",
+
+    // ════════════════════════════════════════════════════════
+    // DEPARTAMENTE (Setări → Tab Departamente)
+    // ════════════════════════════════════════════════════════
+    add_department:     "Neue Abteilung",
+    edit_department:    "Abteilung bearbeiten",
+    dept_name:          "Abteilungsname",
+    dept_name_ph:       "z.B. Housekeeping",
+    icon_label:         "Symbol",
+    color_label:        "Farbe",
+    preview_label:      "Vorschau",
+    no_departments_yet: "Noch keine Abteilungen vorhanden.",
+    fill_dept_name:     "Bitte geben Sie den Abteilungsnamen ein!",
+
+    // ════════════════════════════════════════════════════════
+    // PERSONAL (Setări → Tab Personal)
+    // ════════════════════════════════════════════════════════
+    add_staff:        "Neuer Mitarbeiter",
+    edit_staff:       "Mitarbeiter bearbeiten",
+    staff_name:       "Vollständiger Name",
+    staff_name_ph:    "Vorname Nachname",
+    staff_role:       "Position / Rolle",
+    specify_role:     "Rolle angeben",
+    custom_role_ph:   "z.B. Wellness-Koordinator",
+    other_dept:       "Andere Abteilung",
+    specify_dept:     "Abteilung angeben",
+    custom_dept_ph:   "z.B. Wellness",
+    username_label:   "Benutzername",
+    password_label:   "Passwort",
+    save_generate:    "Speichern & Konto erstellen",
+    fill_staff_name:  "Bitte geben Sie den Namen des Mitarbeiters ein!",
+    all_department:   "Gesamte Abteilung",
+    no_staff_in_dept: "Kein Mitarbeiter in dieser Abteilung",
+    // Roluri predefinite
+    role_general_mgr:       "Generaldirektor",
+    role_hotel_dir:         "Hoteldirektor",
+    role_head_receptionist: "Chefrezeptionist",
+    role_receptionist:      "Rezeptionist",
+    role_housekeeper:       "Hausdame",
+    role_room_attendant:    "Zimmermädchen",
+    role_head_chef:         "Küchenchef",
+    role_chef:              "Koch",
+    role_waiter:            "Kellner",
+    role_bartender:         "Barkeeper",
+    role_technician:        "Techniker",
+    role_electrician:       "Elektriker",
+    role_plumber:           "Klempner",
+    role_security:          "Sicherheitsbeauftragter",
+    role_animator:          "Animateur",
+    role_driver:            "Fahrer",
+    role_accountant:        "Buchhalter",
+    role_hr:                "HR-Manager",
+    role_other:             "Andere Rolle (manuell eingeben)",
+
+    // ════════════════════════════════════════════════════════
+    // ORARE (Setări → Tab Orare)
+    // ════════════════════════════════════════════════════════
+    reception_intervals:      "Empfangszeiten",
+    check_in_standard:        "Standard-Check-in",
+    check_out_standard:       "Standard-Check-out",
+    working_hours:            "Arbeitszeiten der Abteilungen",
+    new_schedule:             "Neuer Zeitplan",
+    select_department:        "Abteilung auswählen",
+    nonstop_label:            "Rund um die Uhr (00:00 – 24:00)",
+    working_days:             "Arbeitstage",
+    save_schedule:            "Zeitplan speichern",
+    save_reception_intervals: "Empfangszeiten speichern",
+    closed_label:             "Geschlossen",
+    not_configured:           "Nicht konfiguriert",
+    fill_hours:               "Bitte Öffnungs- und Schließzeiten eingeben!",
+    delete_schedule_confirm:  "Diesen Zeitplan löschen?",
+    no_dept_configured:       "Keine Abteilungen konfiguriert.",
+    go_to_departments:        "→ Zu den Abteilungen",
+    // Zile săptămână
+    day_mon:       "Mo",
+    day_tue:       "Di",
+    day_wed:       "Mi",
+    day_thu:       "Do",
+    day_fri:       "Fr",
+    day_sat:       "Sa",
+    day_sun:       "So",
+    day_monday:    "Montag",
+    day_tuesday:   "Dienstag",
+    day_wednesday: "Mittwoch",
+    day_thursday:  "Donnerstag",
+    day_friday:    "Freitag",
+    day_saturday:  "Samstag",
+    day_sunday:    "Sonntag",
+
+    // ════════════════════════════════════════════════════════
+    // COMUNICARE — CHAT
+    // ════════════════════════════════════════════════════════
+    no_messages:            "Keine Nachrichten.",
+    comm_title:             "Abteilungskommunikation",
+    comm_from:              "Von",
+    comm_to:                "An",
+    comm_source_dept:       "Quellabteilung",
+    comm_target_dept:       "Zielabteilung",
+    comm_channels:          "Abteilungskanäle",
+    comm_no_dept:           "Keine Abteilungen konfiguriert. Gehen Sie zu Einstellungen → Abteilungen.",
+    comm_msg_placeholder:   "Nachricht schreiben… (Enter = senden)",
+    comm_participants:      "Teilnehmer",
+    comm_tab_chat:          "Chat",
+    comm_tab_tasks:         "Aufgaben",
+    comm_no_msgs_yet:       "Noch keine Nachrichten.\nSchreiben Sie die erste Nachricht!",
+    comm_unavailable:       "Verbindung nicht verfügbar.",
+    add_dept_to_chat:       "Abteilung hinzufügen",
+    remove_from_chat:       "Aus Chat entfernen",
+    recipient_label:        "Empfänger",
+    open_new_chat:          "Neuer Chat",
+    select_dept_first:      "Bitte zuerst zwei verschiedene Abteilungen auswählen!",
+    select_different_depts: "Bitte verschiedene Abteilungen auswählen!",
+    all_depts_in_chat:      "Alle Abteilungen sind bereits in diesem Chat.",
+    no_active_chat:         "Kein aktiver Chat.",
+    task_sent_success:      "Aufgabe erfolgreich gesendet!",
+
+    // ════════════════════════════════════════════════════════
+    // TASK-URI / KANBAN
+    // ════════════════════════════════════════════════════════
+    task_new:                  "Neue Aufgabe",
+    task_title:                "Titel",
+    task_desc:                 "Details",
+    task_title_ph:             "z.B. Dringende Reinigung Zimmer 302",
+    task_desc_ph:              "Weitere Einzelheiten…",
+    task_from_dept:            "Von Abteilung",
+    task_to_dept:              "An Abteilung",
+    task_to_depts:             "An Abteilungen",
+    task_priority:             "Priorität",
+    task_room:                 "Zimmer",
+    task_status:               "Status",
+    task_urgent:               "Dringend",
+    task_normal:               "Normal",
+    task_low:                  "Niedrig",
+    task_urgent_desc:          "Sofortige Aufmerksamkeit erforderlich",
+    task_normal_desc:          "Standardpriorität",
+    task_low_desc:             "Wenn Zeit verfügbar ist",
+    task_save:                 "Speichern",
+    task_add:                  "Aufgabe hinzufügen",
+    no_task_label:             "Keine Aufgaben",
+    task_col_new:              "Neu",
+    task_col_working:          "In Bearbeitung",
+    task_col_done:             "Erledigt",
+    confirm_delete_task:       "Diese Aufgabe löschen?",
+    task_send:                 "Aufgabe senden",
+    save_changes:              "Änderungen speichern",
+    task_move_working:         "→ In Bearbeitung",
+    task_move_done:            "→ Erledigt",
+    task_move_new:             "→ Neu",
+    task_room_select:          "— Kein Zimmer —",
+    task_status_new_emoji:     "📋 Neu",
+    task_status_working_emoji: "⚙️ In Bearbeitung",
+    task_status_done_emoji:    "✅ Erledigt",
+    fill_task_title:           "Titel und Abteilungen ausfüllen!",
+    fill_task_depts:           "Bitte mindestens eine Abteilung auswählen.",
+    kanban_urgent_count:       "dringende Aufgabe(n)!",
+    kanban_no_tasks:           "Keine Aufgaben",
+    edit_task:                 "Aufgabe bearbeiten",
+    new_task_modal_title:      "Neue Aufgabe",
+    prio_urgent_label:         "Dringend",
+    prio_normal_label:         "Normal",
+    prio_low_label:            "Niedrig",
+
+    // ════════════════════════════════════════════════════════
+    // ABONAMENTE / SUBSCRIPTIONS
+    // ════════════════════════════════════════════════════════
+    subscriptions_title:   "Abonnements",
+    sub_current_plan:      "Aktueller Plan",
+    sub_upgrade:           "Upgrade",
+    sub_downgrade:         "Downgrade",
+    sub_free_plan:         "Kostenlos",
+    sub_pro_plan:          "Professional",
+    sub_enterprise_plan:   "Enterprise",
+    sub_monthly:           "Monatlich",
+    sub_yearly:            "Jährlich",
+    sub_save_yearly:       "20% sparen mit Jahresplan",
+    sub_features:          "Enthaltene Funktionen",
+    sub_choose_plan:       "Plan auswählen",
+    sub_current_badge:     "Aktuell",
+    sub_rooms_limit:       "Zimmer",
+    sub_staff_limit:       "Mitarbeiter",
+    sub_unlimited:         "Unbegrenzt",
+    sub_support:           "Support",
+    sub_support_email:     "E-Mail-Support",
+    sub_support_priority:  "Prioritätssupport",
+    sub_support_dedicated: "Dedizierter Support",
+    sub_cancel_anytime:    "Jederzeit kündbar",
+    sub_no_credit_card:    "Keine Kreditkarte erforderlich",
+
+    // ════════════════════════════════════════════════════════
+    // KALENDER & DATUM
+    // ════════════════════════════════════════════════════════
+    choose_date:   "Datum auswählen",
+    pick_date:     "Datum auswählen",
+    until:         "bis",
+    reserved_from: "Reserviert ab",
+
+    months: [
+        "Januar", "Februar", "März", "April", "Mai", "Juni",
+        "Juli", "August", "September", "Oktober", "November", "Dezember"
+    ],
+    months_short: [
+        "Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
+        "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"
+    ],
+
+    // ════════════════════════════════════════════════════════
+    // DIVERSE / UTILITARE
+    // ════════════════════════════════════════════════════════
+    number_short:       "Nr.",
+    search_placeholder: "Suchen…",
+    no_results:         "Keine Ergebnisse gefunden",
+    room_prefix:        "Zimmer",
+    connection_error:   "Verbindungsfehler. Bitte später erneut versuchen.",
+    no_rooms_occupied:  "Derzeit keine belegten Zimmer.",
+    click_for_details:  "Für Details klicken",
+    per_night_label:    "/ Nacht",
+    ron_currency:       "RON",
+    drag_select_hint:   "Ziehen zum Auswählen eines Zeitraums",
 };

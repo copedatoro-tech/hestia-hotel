@@ -1,94 +1,94 @@
 // HESTIA i18n — Français (fr)
 export default {
   // Navigation
-  nav_dashboard:    "Tableau de Bord",
+  nav_dashboard:     "Tableau de Bord",
   nav_reservations: "Réservations",
   nav_communication: "Communication",
-  nav_settings:     "Paramètres",
-  nav_rooms:        "Chambres",
-  nav_services:     "Services",
-  nav_schedule:     "Paramètres Horaire",
-  nav_logout:       "Déconnexion",
+  nav_settings:      "Paramètres",
+  nav_rooms:         "Chambres",
+  nav_services:      "Services",
+  nav_schedule:      "Paramètres Horaire",
+  nav_logout:        "Déconnexion",
   
   // Greeting & Buttons
-  greeting:         "Bienvenue!",
-  dashboard_title:  "Tableau de Bord",
+  greeting:          "Bienvenue!",
+  dashboard_title:   "Tableau de Bord",
   btn_new_reservation: "Nouvelle Réservation",
   
   // Table Columns
-  col_room:         "Chambre",
-  col_guest:        "Client",
-  col_status:       "Statut",
-  col_price_night:  "Prix/Nuit",
+  col_room:          "Chambre",
+  col_guest:         "Client",
+  col_status:        "Statut",
+  col_price_night:   "Prix/Nuit",
   
   // Status
-  status_occupied:  "Occupé",
+  status_occupied:   "Occupé",
   status_available: "Disponible",
-  status_free:      "Libre",
+  status_free:       "Libre",
   
   // General
-  until:            "jusqu'à",
-  reserved_from:    "Réservé de",
-  conflict_badge:   "conflit(s) d'horaire détecté(s)!",
-  open_schedule:    "Ouvrir l'Horaire",
+  until:             "jusqu'à",
+  reserved_from:     "Réservé de",
+  conflict_badge:    "conflit(s) d'horaire détecté(s)!",
+  open_schedule:     "Ouvrir l'Horaire",
   
   // Reservations Page
   page_reservations_title: "Planification des Réservations",
-  view_month:       "Mois",
-  view_3months:     "3 Mois",
-  legend_occupied:  "Occupé",
+  view_month:        "Mois",
+  view_3months:      "3 Mois",
+  legend_occupied:   "Occupé",
   legend_available: "Disponible",
   
   // Rooms Page
   page_rooms_title: "Gestion des Chambres",
-  btn_add_room:     "Ajouter une Chambre",
-  rooms_count:      "Chambres de l'Hôtel",
-  rooms_label:      "Chambres",
-  click_details:    "Cliquez pour les détails",
+  btn_add_room:      "Ajouter une Chambre",
+  rooms_count:       "Chambres de l'Hôtel",
+  rooms_label:       "Chambres",
+  click_details:     "Cliquez pour les détails",
   room_detail_title:"Chambre",
-  room_number:      "Numéro de Chambre",
-  room_type:        "Type de Chambre",
-  price_per_night:  "Prix / Nuit",
-  price_ron:        "Prix par Nuit (RON)",
-  period:           "Période",
+  room_number:       "Numéro de Chambre",
+  room_type:         "Type de Chambre",
+  price_per_night:   "Prix / Nuit",
+  price_ron:         "Prix par Nuit (RON)",
+  period:            "Période",
   
   // Room Types
   room_type_single: "Simple",
   room_type_double: "Double",
   room_type_twin:   "Twin",
-  room_type_vip:    "Suite VIP",
+  room_type_vip:     "Suite VIP",
   room_type_junior: "Suite Junior",
   room_type_pent:   "Penthouse",
   room_type_family: "Familiale",
-  room_type_other:  "Autre",
+  room_type_other:   "Autre",
   
   // Room Services
-  active_services:  "Services Actifs",
-  no_services:      "Aucun service attribué",
-  btn_edit_room:    "Modifier la Chambre",
+  active_services:   "Services Actifs",
+  no_services:       "Aucun service attribué",
+  btn_edit_room:     "Modifier la Chambre",
   btn_release_room: "Libérer la Chambre",
   btn_save_changes: "Enregistrer les Modifications",
   btn_add_room_confirm: "Ajouter la Chambre",
   
   // Room Validations
-  confirm_release:  "Libérer la chambre",
+  confirm_release:   "Libérer la chambre",
   confirm_delete_room: "Supprimer la chambre",
   cant_delete_occupied: "Vous ne pouvez pas supprimer une chambre occupée!",
-  room_num_exists:  "Le numéro de chambre existe déjà!",
-  fill_all_fields:  "Remplissez tous les champs!",
+  room_num_exists:   "Le numéro de chambre existe déjà!",
+  fill_all_fields:   "Remplissez tous les champs!",
   
   // Services Page
   page_services_title: "Services Spéciaux",
   btn_add_service:  "Ajouter un Service",
-  catalog_title:    "Catalogue des Services",
+  catalog_title:     "Catalogue des Services",
   services_per_room:"Services par Chambre",
   no_rooms_occupied:"Aucune chambre occupée pour le moment.",
   
   // Service Details
-  service_name:        "Nom du Service",
-  service_name_ph:     "ex: Massage, Petit-déjeuner, Spa...",
-  service_price:       "Prix (RON)",
-  pricing_mode:        "Mode de Tarification",
+  service_name:         "Nom du Service",
+  service_name_ph:      "ex: Massage, Petit-déjeuner, Spa...",
+  service_price:        "Prix (RON)",
+  pricing_mode:         "Mode de Tarification",
   
   // Pricing
   pricing_per_service: "par service",
@@ -124,14 +124,14 @@ export default {
   
   // Schedule Page
   page_schedule_title: "Paramètres d'Horaire des Services",
-  today_label:         "Aujourd'hui",
-  no_conflicts:        "Aucun conflit — l'horaire d'aujourd'hui est propre!",
-  schedule_conflicts:  "conflit(s) d'horaire",
-  reschedule_hint:     "Visitez la page Services pour reprogrammer.",
-  chronological_list:  "Liste Chronologique",
-  no_schedule:         "Aucun horaire.",
-  no_schedule_hint:    "Attribuez des services avec les heures sur la page Services.",
-  timeline_title:      "Chronologie par Heure",
+  today_label:          "Aujourd'hui",
+  no_conflicts:         "Aucun conflit — l'horaire d'aujourd'hui est propre!",
+  schedule_conflicts:   "conflit(s) d'horaire",
+  reschedule_hint:      "Visitez la page Services pour reprogrammer.",
+  chronological_list:   "Liste Chronologique",
+  no_schedule:          "Aucun horaire.",
+  no_schedule_hint:     "Attribuez des services avec les heures sur la page Services.",
+  timeline_title:       "Chronologie par Heure",
   
   // Conflicts & Scheduling
   conflicts_title:  "Conflits d'horaire:",
@@ -144,7 +144,7 @@ export default {
   
   // Reservation Modal
   modal_new_reservation_title: "Nouvelle Réservation",
-  label_guest_name:     "Nom du Client",
+  label_guest_name:      "Nom du Client",
   label_guest_name_ph:  "Entrez le nom complet",
   label_room_select:    "Numéro de Chambre",
   label_check_in:       "Date d'Arrivée",
@@ -155,21 +155,21 @@ export default {
   fill_name_dates:      "Remplissez le nom et les dates!",
   
   // Logout
-  logout:              "Déconnexion",
+  logout:               "Déconnexion",
   logout_confirm:      "Êtes-vous sûr de vouloir vous déconnecter?",
   
   // View Labels
-  view_dashboard:     "Afficher le Tableau de Bord",
+  view_dashboard:      "Afficher le Tableau de Bord",
   view_reservations:  "Afficher les Réservations",
   view_messages:      "Afficher les Messages",
   view_settings:      "Afficher les Paramètres",
   
   // Room & Services
-  room:               "Chambre",
-  rm:                 "Ch",
-  type:               "Type",
+  room:                "Chambre",
+  rm:                  "Ch",
+  type:                "Type",
   actions:            "Actions",
-  edit:               "Modifier",
+  edit:                "Modifier",
   price:              "Prix",
   
   // Months
@@ -184,4 +184,15 @@ export default {
   
   // Number & Date Helpers
   number_short:     "No.",
+
+  // --- SYSTEM & UTILITY ---
+  search_placeholder: "Rechercher...",
+  no_results: "Aucun résultat trouvé",
+  loading: "Chargement...",
+  success_save: "Enregistré avec succès !",
+  error_occurred: "Une erreur est survenue",
+  delete_confirmation_title: "Êtes-vous sûr ?",
+  btn_cancel: "Annuler",
+  btn_delete: "Supprimer",
+  google_translate_help: "Utiliser la traduction automatique"
 };

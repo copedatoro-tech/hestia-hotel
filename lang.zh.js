@@ -1,94 +1,94 @@
 // HESTIA i18n — 中文 (zh)
 export default {
   // Navigation
-  nav_dashboard:    "仪表板",
+  nav_dashboard:     "仪表板",
   nav_reservations: "预订",
   nav_communication: "通讯",
-  nav_settings:     "设置",
-  nav_rooms:        "房间",
-  nav_services:     "服务",
-  nav_schedule:     "日程设置",
-  nav_logout:       "登出",
+  nav_settings:      "设置",
+  nav_rooms:         "房间",
+  nav_services:      "服务",
+  nav_schedule:      "日程设置",
+  nav_logout:        "登出",
   
   // Greeting & Buttons
-  greeting:         "欢迎!",
-  dashboard_title:  "仪表板",
+  greeting:          "欢迎!",
+  dashboard_title:   "仪表板",
   btn_new_reservation: "新预订",
   
   // Table Columns
-  col_room:         "房间",
-  col_guest:        "客人",
-  col_status:       "状态",
-  col_price_night:  "价格/晚",
+  col_room:          "房间",
+  col_guest:         "客人",
+  col_status:        "状态",
+  col_price_night:   "价格/晚",
   
   // Status
-  status_occupied:  "已占用",
+  status_occupied:   "已占用",
   status_available: "可用",
-  status_free:      "空闲",
+  status_free:       "空闲",
   
   // General
-  until:            "直到",
-  reserved_from:    "预订自",
-  conflict_badge:   "检测到日程冲突!",
-  open_schedule:    "打开日程",
+  until:             "直到",
+  reserved_from:     "预订自",
+  conflict_badge:    "检测到日程冲突!",
+  open_schedule:     "打开日程",
   
   // Reservations Page
   page_reservations_title: "预订规划",
-  view_month:       "月份",
-  view_3months:     "3个月",
-  legend_occupied:  "已占用",
+  view_month:        "月份",
+  view_3months:      "3个月",
+  legend_occupied:   "已占用",
   legend_available: "可用",
   
   // Rooms Page
   page_rooms_title: "房间管理",
-  btn_add_room:     "添加房间",
-  rooms_count:      "酒店房间",
-  rooms_label:      "房间",
-  click_details:    "单击以查看详情",
+  btn_add_room:      "添加房间",
+  rooms_count:       "酒店房间",
+  rooms_label:       "房间",
+  click_details:     "单击以查看详情",
   room_detail_title:"房间",
-  room_number:      "房间号",
-  room_type:        "房间类型",
-  price_per_night:  "价格 / 晚",
-  price_ron:        "每晚价格 (RON)",
-  period:           "期间",
+  room_number:       "房间号",
+  room_type:         "房间类型",
+  price_per_night:   "价格 / 晚",
+  price_ron:         "每晚价格 (RON)",
+  period:            "期间",
   
   // Room Types
   room_type_single: "单人间",
   room_type_double: "双人间",
   room_type_twin:   "双床间",
-  room_type_vip:    "VIP套房",
+  room_type_vip:     "VIP套房",
   room_type_junior: "Junior套房",
   room_type_pent:   "顶楼套房",
   room_type_family: "家庭间",
-  room_type_other:  "其他",
+  room_type_other:   "其他",
   
   // Room Services
-  active_services:  "活跃服务",
-  no_services:      "未分配任何服务",
-  btn_edit_room:    "编辑房间",
+  active_services:   "活跃服务",
+  no_services:       "未分配任何服务",
+  btn_edit_room:     "编辑房间",
   btn_release_room: "释放房间",
   btn_save_changes: "保存更改",
   btn_add_room_confirm: "添加房间",
   
   // Room Validations
-  confirm_release:  "释放房间",
+  confirm_release:   "释放房间",
   confirm_delete_room: "删除房间",
   cant_delete_occupied: "无法删除已占用的房间!",
-  room_num_exists:  "房间号已存在!",
-  fill_all_fields:  "填充所有字段!",
+  room_num_exists:   "房间号已存在!",
+  fill_all_fields:   "填充所有字段!",
   
   // Services Page
   page_services_title: "特殊服务",
   btn_add_service:  "添加服务",
-  catalog_title:    "服务目录",
+  catalog_title:     "服务目录",
   services_per_room:"每个房间的服务",
   no_rooms_occupied:"目前没有已占用的房间。",
   
   // Service Details
-  service_name:        "服务名称",
-  service_name_ph:     "例如：按摩、早餐、水疗...",
-  service_price:       "价格 (RON)",
-  pricing_mode:        "定价方式",
+  service_name:         "服务名称",
+  service_name_ph:      "例如：按摩、早餐、水疗...",
+  service_price:        "价格 (RON)",
+  pricing_mode:         "定价方式",
   
   // Pricing
   pricing_per_service: "每项服务",
@@ -124,14 +124,14 @@ export default {
   
   // Schedule Page
   page_schedule_title: "服务时间表设置",
-  today_label:         "今天",
-  no_conflicts:        "无冲突 — 今天的日程很干净!",
-  schedule_conflicts:  "日程冲突",
-  reschedule_hint:     "访问服务页面以重新安排。",
-  chronological_list:  "按时间顺序列表",
-  no_schedule:         "无日程。",
-  no_schedule_hint:    "在服务页面上分配带时间的服务。",
-  timeline_title:      "按小时的时间表",
+  today_label:          "今天",
+  no_conflicts:         "无冲突 — 今天的日程很干净!",
+  schedule_conflicts:   "日程冲突",
+  reschedule_hint:      "访问服务页面以重新安排。",
+  chronological_list:   "按时间顺序列表",
+  no_schedule:          "无日程。",
+  no_schedule_hint:     "在服务页面上分配带时间的服务。",
+  timeline_title:       "按小时的时间表",
   
   // Conflicts & Scheduling
   conflicts_title:  "日程冲突:",
@@ -144,7 +144,7 @@ export default {
   
   // Reservation Modal
   modal_new_reservation_title: "新预订",
-  label_guest_name:     "客人姓名",
+  label_guest_name:      "客人姓名",
   label_guest_name_ph:  "输入全名",
   label_room_select:    "房间号",
   label_check_in:       "入住日期",
@@ -155,21 +155,21 @@ export default {
   fill_name_dates:      "填入姓名和日期!",
   
   // Logout
-  logout:              "登出",
+  logout:               "登出",
   logout_confirm:      "确定要登出吗?",
   
   // View Labels
-  view_dashboard:     "查看仪表板",
+  view_dashboard:      "查看仪表板",
   view_reservations:  "查看预订",
   view_messages:      "查看消息",
   view_settings:      "查看设置",
   
   // Room & Services
-  room:               "房间",
-  rm:                 "房",
-  type:               "类型",
+  room:                "房间",
+  rm:                  "房",
+  type:                "类型",
   actions:            "操作",
-  edit:               "编辑",
+  edit:                "编辑",
   price:              "价格",
   
   // Months
@@ -184,4 +184,15 @@ export default {
   
   // Number & Date Helpers
   number_short:     "号",
+
+  // --- SYSTEM & UTILITY ---
+  search_placeholder: "搜索...",
+  no_results: "没有找到结果",
+  loading: "加载中...",
+  success_save: "保存成功!",
+  error_occurred: "发生错误",
+  delete_confirmation_title: "确定吗?",
+  btn_cancel: "取消",
+  btn_delete: "删除",
+  google_translate_help: "使用自动翻译"
 };

@@ -1,94 +1,94 @@
 // HESTIA i18n — Italiano (it)
 export default {
   // Navigation
-  nav_dashboard:    "Dashboard",
+  nav_dashboard:     "Dashboard",
   nav_reservations: "Prenotazioni",
   nav_communication: "Comunicazione",
-  nav_settings:     "Impostazioni",
-  nav_rooms:        "Camere",
-  nav_services:     "Servizi",
-  nav_schedule:     "Impostazioni Orario",
-  nav_logout:       "Disconnetti",
+  nav_settings:      "Impostazioni",
+  nav_rooms:         "Camere",
+  nav_services:      "Servizi",
+  nav_schedule:      "Impostazioni Orario",
+  nav_logout:        "Disconnetti",
   
   // Greeting & Buttons
-  greeting:         "Benvenuto!",
-  dashboard_title:  "Dashboard",
+  greeting:          "Benvenuto!",
+  dashboard_title:   "Dashboard",
   btn_new_reservation: "Nuova Prenotazione",
   
   // Table Columns
-  col_room:         "Camera",
-  col_guest:        "Ospite",
-  col_status:       "Stato",
-  col_price_night:  "Prezzo/Notte",
+  col_room:          "Camera",
+  col_guest:         "Ospite",
+  col_status:        "Stato",
+  col_price_night:   "Prezzo/Notte",
   
   // Status
-  status_occupied:  "Occupato",
+  status_occupied:   "Occupato",
   status_available: "Disponibile",
-  status_free:      "Libero",
+  status_free:       "Libero",
   
   // General
-  until:            "fino a",
-  reserved_from:    "Prenotato da",
-  conflict_badge:   "conflitto(i) di orario rilevato(i)!",
-  open_schedule:    "Apri Orario",
+  until:             "fino a",
+  reserved_from:     "Prenotato da",
+  conflict_badge:    "conflitto(i) di orario rilevato(i)!",
+  open_schedule:     "Apri Orario",
   
   // Reservations Page
   page_reservations_title: "Pianificazione Prenotazioni",
-  view_month:       "Mese",
-  view_3months:     "3 Mesi",
-  legend_occupied:  "Occupato",
+  view_month:        "Mese",
+  view_3months:      "3 Mesi",
+  legend_occupied:   "Occupato",
   legend_available: "Disponibile",
   
   // Rooms Page
   page_rooms_title: "Gestione Camere",
-  btn_add_room:     "Aggiungi Camera",
-  rooms_count:      "Camere Hotel",
-  rooms_label:      "Camere",
-  click_details:    "Clicca per dettagli",
+  btn_add_room:      "Aggiungi Camera",
+  rooms_count:       "Camere Hotel",
+  rooms_label:       "Camere",
+  click_details:     "Clicca per dettagli",
   room_detail_title:"Camera",
-  room_number:      "Numero Camera",
-  room_type:        "Tipo Camera",
-  price_per_night:  "Prezzo / Notte",
-  price_ron:        "Prezzo per Notte (RON)",
-  period:           "Periodo",
+  room_number:       "Numero Camera",
+  room_type:         "Tipo Camera",
+  price_per_night:   "Prezzo / Notte",
+  price_ron:         "Prezzo per Notte (RON)",
+  period:            "Periodo",
   
   // Room Types
   room_type_single: "Singola",
   room_type_double: "Doppia",
   room_type_twin:   "Twin",
-  room_type_vip:    "Suite VIP",
+  room_type_vip:     "Suite VIP",
   room_type_junior: "Suite Junior",
   room_type_pent:   "Penthouse",
   room_type_family: "Familiare",
-  room_type_other:  "Altro",
+  room_type_other:   "Altro",
   
   // Room Services
-  active_services:  "Servizi Attivi",
-  no_services:      "Nessun servizio assegnato",
-  btn_edit_room:    "Modifica Camera",
+  active_services:   "Servizi Attivi",
+  no_services:       "Nessun servizio assegnato",
+  btn_edit_room:     "Modifica Camera",
   btn_release_room: "Rilascia Camera",
   btn_save_changes: "Salva Modifiche",
   btn_add_room_confirm: "Aggiungi Camera",
   
   // Room Validations
-  confirm_release:  "Rilascia camera",
+  confirm_release:   "Rilascia camera",
   confirm_delete_room: "Elimina camera",
   cant_delete_occupied: "Non puoi eliminare una camera occupata!",
-  room_num_exists:  "Il numero della camera esiste già!",
-  fill_all_fields:  "Completa tutti i campi!",
+  room_num_exists:   "Il numero della camera esiste già!",
+  fill_all_fields:   "Completa tutti i campi!",
   
   // Services Page
   page_services_title: "Servizi Speciali",
   btn_add_service:  "Aggiungi Servizio",
-  catalog_title:    "Catalogo Servizi",
+  catalog_title:     "Catalogo Servizi",
   services_per_room:"Servizi per Camera",
   no_rooms_occupied:"Nessuna camera occupata al momento.",
   
   // Service Details
-  service_name:        "Nome Servizio",
-  service_name_ph:     "es: Massaggio, Colazione, Spa...",
-  service_price:       "Prezzo (RON)",
-  pricing_mode:        "Modalità Prezzo",
+  service_name:         "Nome Servizio",
+  service_name_ph:      "es: Massaggio, Colazione, Spa...",
+  service_price:        "Prezzo (RON)",
+  pricing_mode:         "Modalità Prezzo",
   
   // Pricing
   pricing_per_service: "per servizio",
@@ -124,14 +124,14 @@ export default {
   
   // Schedule Page
   page_schedule_title: "Impostazioni Orario Servizi",
-  today_label:         "Oggi",
-  no_conflicts:        "Nessun conflitto — l'orario di oggi è pulito!",
-  schedule_conflicts:  "conflitto(i) di orario",
-  reschedule_hint:     "Visita la pagina Servizi per riprogrammare.",
-  chronological_list:  "Elenco Cronologico",
-  no_schedule:         "Nessun orario.",
-  no_schedule_hint:    "Assegna servizi con orari nella pagina Servizi.",
-  timeline_title:      "Timeline per Ora",
+  today_label:          "Oggi",
+  no_conflicts:         "Nessun conflitto — l'orario di oggi è pulito!",
+  schedule_conflicts:   "conflitto(i) di orario",
+  reschedule_hint:      "Visita la pagina Servizi per riprogrammare.",
+  chronological_list:   "Elenco Cronologico",
+  no_schedule:          "Nessun orario.",
+  no_schedule_hint:     "Assegna servizi con orari nella pagina Servizi.",
+  timeline_title:       "Timeline per Ora",
   
   // Conflicts & Scheduling
   conflicts_title:  "Conflitti di orario:",
@@ -144,7 +144,7 @@ export default {
   
   // Reservation Modal
   modal_new_reservation_title: "Nuova Prenotazione",
-  label_guest_name:     "Nome Ospite",
+  label_guest_name:      "Nome Ospite",
   label_guest_name_ph:  "Inserisci nome completo",
   label_room_select:    "Numero Camera",
   label_check_in:       "Data Check-in",
@@ -155,21 +155,21 @@ export default {
   fill_name_dates:      "Compila nome e date!",
   
   // Logout
-  logout:              "Disconnetti",
+  logout:               "Disconnetti",
   logout_confirm:      "Sei sicuro di volerti disconnettere?",
   
   // View Labels
-  view_dashboard:     "Visualizza Dashboard",
+  view_dashboard:      "Visualizza Dashboard",
   view_reservations:  "Visualizza Prenotazioni",
   view_messages:      "Visualizza Messaggi",
   view_settings:      "Visualizza Impostazioni",
   
   // Room & Services
-  room:               "Camera",
-  rm:                 "Cam",
-  type:               "Tipo",
+  room:                "Camera",
+  rm:                  "Cam",
+  type:                "Tipo",
   actions:            "Azioni",
-  edit:               "Modifica",
+  edit:                "Modifica",
   price:              "Prezzo",
   
   // Months
@@ -184,4 +184,15 @@ export default {
   
   // Number & Date Helpers
   number_short:     "N.",
+
+  // --- SYSTEM & UTILITY ---
+  search_placeholder: "Cerca...",
+  no_results: "Nessun risultato trovato",
+  loading: "Caricamento...",
+  success_save: "Salvato con successo!",
+  error_occurred: "Si è verificato un errore",
+  delete_confirmation_title: "Sei sicuro?",
+  btn_cancel: "Annulla",
+  btn_delete: "Elimina",
+  google_translate_help: "Usa traduzione automatica"
 };
